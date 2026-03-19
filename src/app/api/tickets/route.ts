@@ -3,12 +3,17 @@ import { prisma } from '@/lib/prisma'
 
 export async function GET() {
   try {
-    // BUG 4 INTENCIONAL: Fuga de datos
-    // El usuario (simulado) pertenece a 'TechCorp', pero aquí traemos todos los tickets
-    // de la base de datos sin filtrar.
+    const currentCompany = await prisma.company.findUnique({
+      where: { name: 'TechCorp' },
+    })
+
+    if (!currentCompany) {
+      return NextResponse.json({ error: 'Empresa no encontrada' }, { status: 404 })
+    }
+
     const tickets = await prisma.ticket.findMany({
+      where: { companyId: currentCompany.id },
       orderBy: { createdAt: 'desc' },
-      // Falta: where: { companyId: 'TechCorp' } o usando el usuario de la sesión
     })
 
     return NextResponse.json(tickets)

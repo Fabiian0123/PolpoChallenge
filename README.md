@@ -31,3 +31,4 @@ Acabas de iniciar tu día y recibes el siguiente mensaje por Slack de José (Pro
 4. Sube tu código a un repositorio público (GitHub/GitLab) y envíanos el enlace.
 
 **Nota:** Tienes total libertad de usar herramientas de IA para apoyarte. Lo que nos importa es cómo analizas el problema, cómo guías a la IA y la calidad de la solución final. ¡Éxitos!
+
